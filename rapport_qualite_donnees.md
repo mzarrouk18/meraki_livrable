@@ -48,6 +48,10 @@ Ce choix est assumé pour la Phase 1 ; en Phase 2, ces sentinelles doivent être
 
 100 % des lignes (ÉCLAT et LUMEN confondues) respectent `montant_total = quantité × prix_unitaire` à 0,01 € près. Aucune incohérence détectée — pas de stratégie de correction nécessaire sur ce point pour la Phase 1.
 
+## 7bis. Cohérence temporelle (date de livraison vs date de commande)
+
+**Non applicable sur ce périmètre.** Ni ÉCLAT (Shopify) ni LUMEN (PrestaShop) n'exposent de colonne de date de livraison dans cet export — seule la date de commande (`created_at` / `date_commande`) est disponible. Le contrôle "date de livraison antérieure à la date de commande" cité en exemple dans la consigne n'a donc pas pu être réalisé faute de donnée source. C'est un manque identifié côté source à signaler : si un futur export inclut une date de livraison, ce contrôle devra être ajouté au pipeline de transformation (`livraison_iso >= date_iso`, sinon ligne flaguée en anomalie). Ajouté également à `limites_connues.md`.
+
 ## 8. Catégories produit
 
 5 catégories ÉCLAT (anglais) et 6 catégories LUMEN (français) mappées à 100 % vers `ref_categories.csv` — aucune valeur de catégorie source non reconnue. La table de référence est conçue pour être étendue sans changement de structure lors de l'ajout de FORME / TENUE / VOLT.

@@ -1,9 +1,9 @@
 # Limites connues du pipeline — Phase 1 (ÉCLAT + LUMEN)
 
-Document d'honnêteté technique. Ce qui n'est pas géré aujourd'hui, et ce qui devra être renforcé avant une mise en production.
+Document d'honnêteté technique (cf. consigne L3.4). Ce qui n'est pas géré aujourd'hui, et ce qui devra être renforcé avant une mise en production.
 
 ## 1. Granularité commande non disponible côté ÉCLAT
-`order_id` ÉCLAT n'étant pas une clé fiable , le pipeline traite chaque **ligne** comme une transaction atomique. Il est aujourd'hui impossible de répondre à "combien de commandes distinctes" pour ÉCLAT — seulement à "combien de lignes / quel chiffre d'affaires". À lever avec l'équipe ÉCLAT pour comprendre l'origine de la réutilisation d'`order_id` côté export Shopify.
+`order_id` ÉCLAT n'étant pas une clé fiable (cf. rapport qualité §2), le pipeline traite chaque **ligne** comme une transaction atomique. Il est aujourd'hui impossible de répondre à "combien de commandes distinctes" pour ÉCLAT — seulement à "combien de lignes / quel chiffre d'affaires". À lever avec l'équipe ÉCLAT pour comprendre l'origine de la réutilisation d'`order_id` côté export Shopify.
 
 ## 2. Devise non vérifiée dynamiquement
 Le pipeline suppose que toutes les données sont en EUR (vérifié pour ÉCLAT via la colonne `currency` à 100 % EUR ; supposé pour LUMEN qui n'a pas de colonne devise). Aucune conversion de devise n'est implémentée — non bloquant pour ces deux marques mais **devra être traité explicitement pour VOLT Électronique** (Phase 3), dont le brief mentionne une devise potentiellement différente.
@@ -22,3 +22,7 @@ La zone de staging contient les données brutes non normalisées (y compris emai
 
 ## 7. Catégorisation produit non vérifiée sémantiquement
 Le mapping vers `ref_categories.csv` est un mapping 1-pour-1 simple (renommage/code). Aucune harmonisation sémantique inter-marques n'a été tentée (ex. regrouper "Soin du visage" et une future catégorie FORME équivalente sous un référentiel produit groupe unique) — hors périmètre Phase 1, à anticiper en Phase 2/3.
+
+## 8. Pas de contrôle de cohérence date commande / date livraison
+Aucune des deux sources ne fournit de date de livraison — seulement une date de commande. Le contrôle de cohérence temporelle classique (livraison antérieure à la commande) ne peut donc pas être implémenté sur ce périmètre. À demander explicitement aux équipes ÉCLAT/LUMEN si cette donnée existe côté système source mais n'a pas été incluse dans l'export, avant la Phase 2.
+
