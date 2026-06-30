@@ -1,0 +1,6 @@
+marque_id,nom_marque,systeme_source,statut
+ECLAT,ECLAT Beaute,Shopify,integre
+LUMEN,LUMEN Maison,PrestaShop,integre
+FORME,FORME Sport,Magento,non_integre
+TENUE,TENUE Mode,SAP ERP,non_integre
+VOLT,VOLT Electronique,API interne,non_integre

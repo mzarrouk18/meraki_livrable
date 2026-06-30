@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environnement / secrets
+.env
+*.key
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Zone de staging : donnees brutes, sensibles (emails clients en clair) -
+# ne doit pas etre versionnee en public (cf. limites_connues.md, point 6)
+staging/*.csv
+

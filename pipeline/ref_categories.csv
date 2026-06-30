@@ -1,0 +1,12 @@
+marque,categorie_source,categorie_normalisee,code_categorie
+ECLAT,Skincare,Soin du visage,SOIN_VISAGE
+ECLAT,Makeup,Maquillage,MAQUILLAGE
+ECLAT,Fragrance,Parfumerie,PARFUMERIE
+ECLAT,Haircare,Soin capillaire,SOIN_CAPILLAIRE
+ECLAT,Bodycare,Soin du corps,SOIN_CORPS
+LUMEN,Cuisine,Cuisine,CUISINE
+LUMEN,Salon,Salon,SALON
+LUMEN,Salle de bain,Salle de bain,SALLE_DE_BAIN
+LUMEN,Chambre,Chambre,CHAMBRE
+LUMEN,Jardin,Jardin,JARDIN
+LUMEN,Bricolage,Bricolage,BRICOLAGE
