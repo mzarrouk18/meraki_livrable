@@ -8,7 +8,7 @@ Sorties : output/fact_commandes.csv, output/dim_marque.csv, output/dim_produit.c
 """
 
 import pandas as pd
-from pipeline import extract, transform
+from pipeline import extract, transform, load
 
 SOURCES = {
     "eclat": "Data/eclat_beaute_orders.csv",
@@ -75,8 +75,13 @@ def run():
     print(f"dim_date       : {len(dim_date)} lignes")
     print(f"dim_marque     : {len(dim_marque)} lignes")
 
+    # --- LOAD SQL (automatique apres chaque execution) ---
+    print("\n=== Chargement SQLite ===")
+    db_path = load.load_to_sql(output_dir="output", db_path="output/meraki_datawarehouse.db")
+    print(f"\nData Warehouse : {db_path}")
+ 
     return stats
-
-
+ 
+ 
 if __name__ == "__main__":
     run()

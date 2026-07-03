@@ -43,4 +43,4 @@ Périmètre Phase 1 (cf. L1 — ADR-003 schéma en étoile). Cible : `fact_comma
 
 ## Table de référence des catégories
 
-Cf. `pipeline/ref_categories.csv` — mapping `marque, categorie_source → categorie_normalisee, code_categorie`. Conçue pour être étendue sans modification de structure lors de l'intégration de FORME / TENUE / VOLT (Phase 2 et 3), conformément à l'ADR-003.
+Cf. `pipeline/ref_categories.csv` — mapping `marque, categorie_source → categorie_normalisee, code_categorie`. Conçue pour être étendue sans modification de structure lors de l'intégration de FORME / TENUE / VOLT (Phase 2 et 3).

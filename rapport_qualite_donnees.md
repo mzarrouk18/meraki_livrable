@@ -14,7 +14,7 @@ Périmètre : Phase 1 (cf. L1). Données auditées en staging (avant transformat
 | Incohérence quantité × prix ≠ total   | 0                       | 0                          |
 | Taux de rejet final                   | 0,53 %                 | 0,99 %                     |
 
-Aucune ligne n'a été **rejetée** au sens strict (exclue du pipeline) : seules les 18 lignes de doublons stricts (8 + 10) ont été supprimées avant chargement. Toutes les autres anomalies ont été **traitées** (normalisées) plutôt qu'exclues, conformément à une logique de préservation maximale de l'information en zone de staging (ADR-002).
+Aucune ligne n'a été **rejetée** au sens strict (exclue du pipeline) : seules les 18 lignes de doublons stricts (8 + 10) ont été supprimées avant chargement. Toutes les autres anomalies ont été **traitées** (normalisées) plutôt qu'exclues, conformément à une logique de préservation maximale de l'information en zone de staging .
 
 ## 2. Anomalie majeure — `order_id` ÉCLAT non unique
 
